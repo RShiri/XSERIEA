@@ -1,0 +1,13 @@
+# Raw WhoScored match JSONs are huge (~2 MB each) and stay local (backed up by RSoccer/tools/backup_raw.py);
+# the built seriea_dashboard/ files are what RSoccer imports.
+seriea/matches/
+seriea/output/
+seriea_png/
+.env
+.claude/
+__pycache__/
+*.py[cod]
+*.bak
+*.log
+venv/
+.venv/
