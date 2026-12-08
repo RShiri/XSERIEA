@@ -25,6 +25,7 @@ py seriea/progress_log.py lesson --failed "what not to repeat"
 <!-- progress:scrapes -->
 | When | Season | Trigger | Target | Result | Took | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-08 20:32 | 2026-27 | backfill.py | matchday 14 · 2 match(es) | ✅ 2 saved | 2m 03s | — |
 | 2026-12-08 19:10 | 2026-27 | scrape_whoscored.py | WhoScored ids 1980953,1980956,1980959 | ⚠️ 1 saved, 2 failed | 59s | — |
 | 2026-12-08 19:09 | 2026-27 | scrape_whoscored.py | WhoScored ids 1980610 | ⚠️ 1 failed | 27s | — |
 | 2026-12-08 19:00 | 2026-27 | scrape_whoscored.py | WhoScored ids 1980600,1980601,1980602,1980603,1980604,1980605,1980606,1980607,1980608,1980609,1980610,1980611,1980612,1980613,1980614,1980615,1980616,1980617,1980618,1980619,1980620,1980621,1980622,1980623,1980624 | ⚠️ 25 failed | 9m 00s | — |

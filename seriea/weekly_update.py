@@ -7,9 +7,11 @@ per-match tasks in register_tasks.ps1.
 
 Steps (season auto-detected as the newest SCHEDULE_*.json on disk, i.e.
 whichever season is currently in progress):
-    1. seriea/fetch_team_stats.py + fetch_match_extras.py (FotMob, no browser)
-    2. seriea_update.py  (FotMob fixtures, WhoScored id-range scrape of new matches,
-       the full dashboard build — see that file)
+    1. seriea/build_schedule.py --season <season>   (FotMob sweep, no browser)
+       + seriea/fetch_team_stats.py --season <season> (FotMob team distance per match)
+    2. seriea/backfill.py --season <season> --redo-partial  (WhoScored scrape of any
+       newly-finished match, a retry of any saved from FotMob alone, and a
+       full dashboard rebuild — see backfill.py)
     3. git add -A && git commit && git push          (only if something changed;
        plain git, NOT git_ops/XWORLDCUPTWIT_REPO — see CLAUDE.md gotchas on why)
 
@@ -121,13 +123,18 @@ def main() -> None:
     started = time.time()
     print(f"── Weekly update — season {season} ──")
 
-    # Fixtures + new WhoScored ids + the dashboard build all go through seriea_update.py: Serie A's
-    # match ids are found by scanning an id range (seriea/scrape_range.py), not by paging WhoScored's
-    # fixtures calendar (its AJAX answers 403 to an automated browser), so backfill.py isn't used here.
-    rc1 = 0
-    _run([PY, "seriea/fetch_team_stats.py", "--season", season])     # FotMob team distance (best-effort)
-    _run([PY, "seriea/fetch_match_extras.py", "--season", season])   # Match Centre "More match stats"
-    rc2 = _run([PY, "seriea_update.py"])
+    rc1 = _run([PY, "seriea/build_schedule.py", "--season", season])
+    # FotMob's "Total distance per match" team stat (tracking data the event scrape can't give).
+    # Best-effort: a miss keeps the previous file and never fails the weekly run.
+    _run([PY, "seriea/fetch_team_stats.py", "--season", season])
+    _run([PY, "seriea/fetch_match_extras.py", "--season", season])  # Match Centre "More match stats"
+    # Idempotent: converts FotMob-only shots saved by the pre-2026-10-13 scraper (flipped
+    # away side, metres not 0-100) before backfill's rebuild reads them.
+    _run([PY, "seriea/repair_fotmob_shots.py", "--season", season, "--rebuild"])
+    # --redo-partial: every run also retries matches still saved from FotMob alone, so a
+    # one-off WhoScored miss gets its pass/dribble maps, lineups and big-chance tags back
+    # on the next run instead of staying thin for the rest of the season.
+    rc2 = _run([PY, "seriea/backfill.py", "--season", season, "--redo-partial"])
 
     pushed = False
     push_note = ""

@@ -6,7 +6,9 @@ there (`RSoccer/site/`), never here. Its `tools/sync_all.py` runs `seriea/weekly
 
 - Split out of `RSoccer/pipeline/` on 2026-12-08, same layout as XLALIGA / XEPL / XUCL.
 - `league.json` here is a copy of `RSoccer/leagues/seriea/league.json` (league.py reads it); change both.
-- WhoScored ids are found by range scan (`seriea/scrape_range.py`, state `seriea/ws_range_<season>.json`), not by
-  paging the fixtures calendar (403). `scrape_range.py` kills only its own chromedrivers, never `taskkill /IM`.
+- `seriea/weekly_update.py` = build_schedule + `backfill.py --redo-partial`, the SAME calendar route as XEPL/XLALIGA
+  (it found 30 EPL ids on 2026-12-08). The id range scan (`seriea/scrape_range.py`, `seriea_update.py`) gave only
+  "nodata" and stays as a manual fallback. When WhoScored answers with a Cloudflare page (heavy scraping day),
+  backfill saves the match from FotMob alone ("partial", goals + FotMob shots) and the next run retries it.
 - Raw `seriea/matches/` is git-ignored. No `.env` in git. No force-push.
 - Template for the next leagues (Bundesliga, Ligue 1): RSoccer `tools/new_league.py` copies this repo.
