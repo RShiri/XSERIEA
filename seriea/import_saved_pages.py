@@ -120,6 +120,28 @@ def read_page(path: Path) -> str:
     return text
 
 
+def fotmob_extras(path: Path) -> dict:
+    """The non-empty FotMob-only keys (`_fotmob_player_ids` for player photos, `_fotmob_shots` for
+    keeper xGOT, ...) of a saved match file, or {} when there is none. save_match writes a fresh file
+    from the WhoScored page alone, so these would be lost when a FotMob-only match gets its page."""
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return {k: v for k, v in d.items() if k.startswith("_fotmob") and v}
+
+
+def carry_fotmob_extras(path: Path, extras: dict) -> None:
+    """Put `extras` back into the freshly saved file, without overwriting anything it already has."""
+    if not extras:
+        return
+    d = json.loads(path.read_text(encoding="utf-8"))
+    for k, v in extras.items():
+        if not d.get(k):
+            d[k] = v
+    path.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def ws_id(text: str) -> str | None:
     m = re.search(r"/[Mm]atches/(\d+)/(?:[Ll]ive|[Ss]how|[Mm]atch[Rr]eport)", text)
     return m.group(1) if m else None
@@ -189,7 +211,9 @@ def main() -> int:
             print(f"  [ok] {p.name}: {f['home']} v {f['away']} (MD{f.get('matchday')}, {len(mcd['events'])} events) would be saved")
             saved += 1
             continue
+        kept = fotmob_extras(MATCH_DIR / a.season / f"{fid}.json")
         out = save_match(mcd, f, a.season)
+        carry_fotmob_extras(out, kept)
         print(f"  [ok] {p.name}: {f['home']} v {f['away']} (MD{f.get('matchday')}, {len(mcd['events'])} events)"
               f" -> {out.relative_to(_REPO)}")
         saved += 1

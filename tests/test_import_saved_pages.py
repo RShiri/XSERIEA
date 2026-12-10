@@ -38,3 +38,22 @@ def test_html_and_mhtml(tmp_path):
 def test_wrong_date_is_refused():
     mcd = dict(MCD, startTime="2025-08-22T18:30:00")
     assert find_fixture(mcd, load_schedule("2026-27")) is None
+
+
+def test_fotmob_extras_survive_a_saved_page(tmp_path):
+    """A FotMob-only match keeps its FotMob player ids (photos) and shots when its WhoScored page comes in."""
+    from seriea.import_saved_pages import carry_fotmob_extras, fotmob_extras
+
+    old = tmp_path / "old.json"
+    old.write_text(json.dumps({"events": [], "_fotmob_player_ids": [{"fotmob_id": 7}],
+                               "_fotmob_shots": [{"xg": 0.1}], "_fotmob_coords": "", "_sources": ["fotmob"]}),
+                   encoding="utf-8")
+    kept = fotmob_extras(old)
+    assert set(kept) == {"_fotmob_player_ids", "_fotmob_shots"}   # empty values are not kept
+    new = tmp_path / "new.json"
+    new.write_text(json.dumps({"events": [{"id": 1}], "_sources": ["whoscored"], "_fotmob_player_ids": []}),
+                   encoding="utf-8")
+    carry_fotmob_extras(new, kept)
+    d = json.loads(new.read_text(encoding="utf-8"))
+    assert d["_fotmob_player_ids"] == [{"fotmob_id": 7}] and d["_fotmob_shots"] == [{"xg": 0.1}]
+    assert d["_sources"] == ["whoscored"] and d["events"] == [{"id": 1}]
