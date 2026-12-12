@@ -15,6 +15,7 @@ py seriea/progress_log.py lesson --failed "what not to repeat"
 ## Platform updates & changes
 
 <!-- progress:platform -->
+- **2026-12-11** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 63s
 - **2026-12-08** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 1713s
 
 ## Lessons — what worked / what didn't
@@ -26,6 +27,7 @@ py seriea/progress_log.py lesson --failed "what not to repeat"
 <!-- progress:scrapes -->
 | When | Season | Trigger | Target | Result | Took | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-12 11:48 | 2026-27 | backfill.py | 1 match(es) | ✅ 1 saved | 3m 55s | — |
 | 2026-12-11 21:49 | 2026-27 | backfill.py | 0 match(es) | ⚠️ no data | 5s | — |
 | 2026-12-08 22:01 | 2026-27 | backfill.py | 138 match(es) | ✅ 138 saved | 27m 58s | — |
 | 2026-12-08 20:32 | 2026-27 | backfill.py | matchday 14 · 2 match(es) | ✅ 2 saved | 2m 03s | — |
