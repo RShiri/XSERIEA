@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Serie A",
   "fotmob_league_id": "55",
-  "generated_utc": "2026-12-12T17:03:09.310468+00:00",
+  "generated_utc": "2026-12-12T20:03:08.050487+00:00",
   "matches": [
     {
       "fotmob_id": 5749645,
@@ -2001,10 +2001,10 @@
       "away": "Sassuolo",
       "home_id": "9888",
       "away_id": "7943",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 0,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5749782,
@@ -2017,7 +2017,7 @@
       "away_id": "9857",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
