@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Serie A",
   "fotmob_league_id": "55",
-  "generated_utc": "2026-12-12T22:48:11.944851+00:00",
+  "generated_utc": "2026-12-13T14:33:45.964224+00:00",
   "matches": [
     {
       "fotmob_id": 5749645,
@@ -2029,10 +2029,10 @@
       "away": "Roma",
       "home_id": "8543",
       "away_id": "8686",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5749783,
@@ -2045,7 +2045,7 @@
       "away_id": "9804",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
