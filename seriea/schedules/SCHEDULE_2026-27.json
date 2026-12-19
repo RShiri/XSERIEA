@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Serie A",
   "fotmob_league_id": "55",
-  "generated_utc": "2026-12-19T15:44:45.651072+00:00",
+  "generated_utc": "2026-12-19T17:26:47.345943+00:00",
   "matches": [
     {
       "fotmob_id": 5749645,
@@ -2141,10 +2141,10 @@
       "away": "Parma",
       "home_id": "7943",
       "away_id": "10167",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 4,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5749790,
@@ -2157,7 +2157,7 @@
       "away_id": "10171",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
