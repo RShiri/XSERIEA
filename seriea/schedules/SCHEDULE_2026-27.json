@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Serie A",
   "fotmob_league_id": "55",
-  "generated_utc": "2026-12-19T23:25:26.963002+00:00",
+  "generated_utc": "2026-12-20T23:24:57.968509+00:00",
   "matches": [
     {
       "fotmob_id": 5749645,
@@ -2183,10 +2183,10 @@
       "away": "Bologna",
       "home_id": "8535",
       "away_id": "9857",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 3,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5749798,
@@ -2197,10 +2197,10 @@
       "away": "Cagliari",
       "home_id": "9804",
       "away_id": "8529",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5749799,
@@ -2211,10 +2211,10 @@
       "away": "Monza",
       "home_id": "7881",
       "away_id": "6504",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5749795,
@@ -2225,10 +2225,10 @@
       "away": "Udinese",
       "home_id": "10233",
       "away_id": "8600",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5749792,
@@ -2239,10 +2239,10 @@
       "away": "Napoli",
       "home_id": "8524",
       "away_id": "9875",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5749802,
