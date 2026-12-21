@@ -32,6 +32,7 @@ py seriea/progress_log.py lesson --failed "what not to repeat"
 <!-- progress:scrapes -->
 | When | Season | Trigger | Target | Result | Took | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-21 07:07 | 2026-27 | backfill.py | 0 match(es) | ⚠️ no data | 2s | — |
 | 2026-12-13 20:15 | 2026-27 | backfill.py | 5 match(es) | ✅ 5 saved | 3h 03m | — |
 | 2026-12-13 00:54 | 2026-27 | backfill.py | 4 match(es) | ✅ 4 saved | 5m 23s | — |
 | 2026-12-12 22:09 | 2026-27 | backfill.py | 3 match(es) | ✅ 3 saved | 5m 57s | — |
