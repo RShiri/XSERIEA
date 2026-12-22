@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Serie A",
   "fotmob_league_id": "55",
-  "generated_utc": "2026-12-21T05:06:43.209177+00:00",
+  "generated_utc": "2026-12-22T22:46:48.938338+00:00",
   "matches": [
     {
       "fotmob_id": 5749645,
@@ -2819,14 +2819,14 @@
       "finished": false
     },
     {
-      "fotmob_id": 5749845,
+      "fotmob_id": 5749843,
       "matchday": 21,
       "date": "2027-01-23",
       "kickoff_utc": "2027-01-23T14:00:00+00:00",
-      "home": "Genoa",
-      "away": "Parma",
-      "home_id": "10233",
-      "away_id": "10167",
+      "home": "Fiorentina",
+      "away": "Sassuolo",
+      "home_id": "8535",
+      "away_id": "7943",
       "home_score": null,
       "away_score": null,
       "status": "N",
@@ -2875,14 +2875,14 @@
       "finished": false
     },
     {
-      "fotmob_id": 5749843,
+      "fotmob_id": 5749845,
       "matchday": 21,
       "date": "2027-01-24",
       "kickoff_utc": "2027-01-24T11:30:00+00:00",
-      "home": "Fiorentina",
-      "away": "Sassuolo",
-      "home_id": "8535",
-      "away_id": "7943",
+      "home": "Genoa",
+      "away": "Parma",
+      "home_id": "10233",
+      "away_id": "10167",
       "home_score": null,
       "away_score": null,
       "status": "N",
